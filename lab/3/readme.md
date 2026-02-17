@@ -1,5 +1,5 @@
 # Лабораторная работа №3
-## CRUD-приложение на Kotlin + Spring Boot + H2 с двумя поставщиками данных (Mock и JPA)
+## CRUD-приложение на Kotlin + Spring Boot + H2
 
 ---
 
@@ -13,11 +13,7 @@
 ---
 
 ## Что нужно сдать
-1. Ссылку на PR в ваш репозиторий (шаблон будет выдан отдельно).
-2. Рабочее приложение с реализованными endpoint'ами и проходящими автотестами.
-3. Краткий `README` в репозитории с командами запуска:
-   - `./mvnw spring-boot:run`
-   - `./mvnw test`
+Ссылку на PR в ваш репозиторий (шаблон будет выдан отдельно).
 
 ---
 
@@ -98,16 +94,17 @@ interface DishJpaRepository : JpaRepository<DishEntity, Long> {
         """
         select d
         from DishEntity d
-        where lower(d.name) like lower(concat('%', :namePart, '%'))
+        where d.isAvailable = true
+          and d.price <= :maxPrice
+        order by d.price asc
         """
     )
-    fun searchByNamePart(namePart: String): List<DishEntity>
+    fun findAvailableCheaperThan(maxPrice: BigDecimal): List<DishEntity>
 }
 ```
 
-**Для этой ЛР обязательно:**
-1. Один репозиторий реализован через derived methods.
-2. Второй репозиторий содержит как минимум один метод с JPQL (`@Query`).
+Это **демонстрационный** пример JPQL.  
+В решении ориентируйтесь на контракт из `spec.yaml`, а не копируйте этот фрагмент один в один.
 
 ---
 
@@ -163,7 +160,8 @@ class UserService(
             User(
                 id = 0,
                 email = cmd.email,
-                fullName = cmd.fullName,
+                firstName = cmd.firstName,
+                lastName = cmd.lastName,
                 active = true
             )
         )
@@ -188,15 +186,16 @@ class UserService(
 #### `User`
 1. `id: Long`
 2. `email: String`
-3. `fullName: String`
-4. `active: Boolean`
+3. `firstName: String`
+4. `lastName: String`
+5. `active: Boolean`
 
 #### `Dish`
 1. `id: Long`
 2. `name: String`
 3. `description: String`
 4. `price: BigDecimal`
-5. `available: Boolean`
+5. `isAvailable: Boolean`
 
 ### 2) Реализуйте endpoint'ы строго по `spec.yaml`
 Нужно реализовать **ровно те endpoint'ы и контракты**, которые описаны в спецификации (методы, URL, параметры, коды ответов, схемы JSON).
@@ -221,9 +220,6 @@ class UserService(
 1. `User`-репозиторий: использовать **derived methods**.
 2. `Dish`-репозиторий: добавить минимум **один JPQL `@Query`** метод.
 
-Пример сценария для JPQL:
-1. Поиск блюд по части имени.
-
 ### 6) Архитектурное требование
 Приложение должно быть организовано по `Onion/Clean Architecture`:
 1. HTTP-контроллеры не зависят от JPA-сущностей напрямую.
@@ -234,32 +230,25 @@ class UserService(
 
 ## Критерии оценки (максимум 15 баллов)
 
-| Категория | Критерий | Баллы |
-|:--|:--|:--:|
-| Архитектура | Реализована Onion/Clean структура: порты, services, адаптеры | 4 |
-| CRUD: User | Полный CRUD для `User` работает корректно | 2 |
-| CRUD: Dish | Полный CRUD для `Dish` работает корректно | 2 |
-| Mock-слой | Есть рабочие mock-репозитории для двух сущностей | 2 |
-| JPA-слой | Реализованы JPA-адаптеры и работа с H2 | 2 |
-| Spring Data подходы | Один репозиторий на derived methods, второй с JPQL `@Query` | 2 |
-| Качество решения | Чистота кода, структура пакетов, читаемость | 1 |
-| **Итого** |  | **15** |
-
-### Штрафы
-| Штраф | Условие |
-|:--|:--|
-| **-7 баллов** | Не проходят автотесты из шаблонного репозитория |
-
-Примечание: итоговая оценка за работу не может быть ниже `0`.
+| Категория           | Критерий                                                     | Баллы  |
+|:--------------------|:-------------------------------------------------------------|:------:|
+| Штраф               | Не проходят автотесты                                        |   -7   |
+| Архитектура         | Реализована Onion/Clean структура: порты, services, адаптеры |   4    |
+| CRUD: User          | Полный CRUD для `User` работает корректно                    |   2    |
+| CRUD: Dish          | Полный CRUD для `Dish` работает корректно                    |   2    |
+| Mock-слой           | Есть рабочие mock-репозитории для двух сущностей             |   2    |
+| JPA-слой            | Реализованы JPA-адаптеры и работа с H2                       |   2    |
+| Spring Data подходы | Один репозиторий на derived methods, второй с JPQL `@Query`  |   2    |
+| Качество решения    | Чистота кода, структура пакетов, читаемость                  |   1    |
+| **Итого**           |                                                              | **15** |
 
 ---
 
 ## Мини-чеклист перед сдачей
 1. Проект запускается локально.
-2. `./mvnw test` проходит без падений.
-3. В коде есть и mock, и JPA реализации репозиториев.
-4. Для `Dish` есть минимум один JPQL запрос.
-5. CRUD для `User` и `Dish` работает через HTTP.
+2. В коде есть и mock, и JPA реализации репозиториев.
+3. Для `Dish` есть минимум один JPQL запрос.
+4. CRUD для `User` и `Dish` работает через HTTP.
 
 ---
 
