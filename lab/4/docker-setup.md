@@ -56,6 +56,13 @@ docker compose version
 ## Windows
 
 ### Вариант 1: Docker Desktop (рекомендуется)
+1. Для начала установить `WSL 2`. Для этого нужно открыть PowerShell от имени администратора и выполнить команду ниже
+```shell
+wsl --install
+
+# Ну или если первый вариант не работает
+wsl.exe --install
+```
 1. Скачать установщик: https://www.docker.com/products/docker-desktop/
 2. Запустить `.exe`, следовать инструкциям.
 3. При установке выбрать **WSL 2 backend** (не Hyper-V).
@@ -64,7 +71,7 @@ docker compose version
 
 ### Вариант 2: Docker Engine через WSL 2
 Если не хотите Docker Desktop:
-1. Установить WSL 2: `wsl --install` в PowerShell от администратора.
+1. Установить WSL 2 (см выше).
 2. Установить Ubuntu из Microsoft Store.
 3. Внутри Ubuntu выполнить команды из секции **Linux (Ubuntu)** выше.
 
