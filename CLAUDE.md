@@ -16,7 +16,7 @@ The course has two synchronized tracks:
 Key planning documents:
 - [`plan.md`](plan.md) — master 16-week course plan organized into 4 blocks
 - [`topics.md`](topics.md) — 29 sequential topics with learning objectives
-- [`kursovaya.md`](kursovaya.md) — capstone project specifications (3 options: clinic, auction, ticketing)
+- [`kursovaya.md`](kursovaya.md) — capstone project specifications (10 topic options + custom topic rules)
 - [`lab/plan.md`](lab/plan.md) — unified lab track with the cross-cutting project description
 - [`lab/track.md`](lab/track.md) — state of the student's project before/after each lab
 - [`lec/plan.md`](lec/plan.md) — lecture schedule synchronized to labs
@@ -29,7 +29,7 @@ Key planning documents:
 - Core entities: `Restaurant`, `Dish`, `User`, `Order`
 - Each lab adds a layer: persistence → JPA relations → validation/error handling → testing → security (JWT) → Docker/CI → caching (Redis) → async/scheduling → RabbitMQ → WebSocket → monitoring → load testing
 
-Each lab directory contains a `readme.md` with the assignment. Lab 3 also has [`lab/3/spec.yaml`](lab/3/spec.yaml) (OpenAPI).
+Each lab directory contains a `readme.md` with the assignment. Labs with API contracts also have `spec.yaml` (OpenAPI): [`lab/3/spec.yaml`](lab/3/spec.yaml), [`lab/4/spec.yaml`](lab/4/spec.yaml).
 
 ## Technology Stack (Student Projects)
 
