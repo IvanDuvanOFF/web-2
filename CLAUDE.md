@@ -29,7 +29,7 @@ Key planning documents:
 - Core entities: `Restaurant`, `Dish`, `User`, `Order`
 - Each lab adds a layer: persistence → JPA relations → validation/error handling → testing → security (JWT) → Docker/CI → caching (Redis) → async/scheduling → RabbitMQ → WebSocket → monitoring → load testing
 
-Each lab directory contains a `readme.md` with the assignment. Labs with API contracts also have `spec.yaml` (OpenAPI): [`lab/3/spec.yaml`](lab/3/spec.yaml), [`lab/4/spec.yaml`](lab/4/spec.yaml).
+Each lab directory contains a `readme.md` with the assignment. Some labs also include `run-test.sh` (API integration tests via curl/jq). Labs with API contracts also have `spec.yaml` (OpenAPI): [`lab/3/spec.yaml`](lab/3/spec.yaml), [`lab/4/spec.yaml`](lab/4/spec.yaml).
 
 ## Technology Stack (Student Projects)
 
