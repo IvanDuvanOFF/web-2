@@ -40,7 +40,6 @@
 ---
 
 ## Domain Driven Design
-??
 
 ---
 
