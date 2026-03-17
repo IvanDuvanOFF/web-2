@@ -438,7 +438,7 @@ if [ "$DISH3_IN_MENU" -ne 0 ]; then
 fi
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 30: GET /api/v1/dishes/{id} после delete -> 404... "
+echo -n "Тест 30: GET /api/v1/dishes/999999 (несуществующее блюдо) -> 404... "
 call_api "GET" "/api/v1/dishes/999999"
 assert_status "404"
 assert_json_field_exists "status"
@@ -634,50 +634,61 @@ fi
 echo -e "${GREEN}OK${NC}"
 
 # ==========================================
-# CLEANUP (удаление в обратном порядке)
+# CLEANUP (удаление в обратном порядке: заказы → блюда → рестораны → пользователи)
 # ==========================================
 
-echo -n "Тест 45: DELETE /api/v1/dishes/{id} (блюдо 3) -> 204... "
+echo -n "Тест 45: DELETE /api/v1/orders/{id} -> 204... "
+call_api "DELETE" "/api/v1/orders/$ORDER_ID"
+assert_status "204"
+echo -e "${GREEN}OK${NC}"
+
+echo -n "Тест 46: GET /api/v1/orders/{id} после delete -> 404... "
+call_api "GET" "/api/v1/orders/$ORDER_ID"
+assert_status "404"
+assert_json_field_exists "status"
+echo -e "${GREEN}OK${NC}"
+
+echo -n "Тест 47: DELETE /api/v1/dishes/{id} (блюдо 3) -> 204... "
 call_api "DELETE" "/api/v1/dishes/$DISH3_ID"
 assert_status "204"
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 46: GET /api/v1/dishes/{id} после delete -> 404... "
+echo -n "Тест 48: GET /api/v1/dishes/{id} после delete -> 404... "
 call_api "GET" "/api/v1/dishes/$DISH3_ID"
 assert_status "404"
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 47: DELETE /api/v1/dishes/{id} (блюдо 2) -> 204... "
+echo -n "Тест 49: DELETE /api/v1/dishes/{id} (блюдо 2) -> 204... "
 call_api "DELETE" "/api/v1/dishes/$DISH2_ID"
 assert_status "204"
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 48: DELETE /api/v1/dishes/{id} (блюдо 1) -> 204... "
+echo -n "Тест 50: DELETE /api/v1/dishes/{id} (блюдо 1) -> 204... "
 call_api "DELETE" "/api/v1/dishes/$DISH_ID"
 assert_status "204"
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 49: DELETE /api/v1/restaurants/{id} (ресторан 2) -> 204... "
+echo -n "Тест 51: DELETE /api/v1/restaurants/{id} (ресторан 2) -> 204... "
 call_api "DELETE" "/api/v1/restaurants/$RESTAURANT2_ID"
 assert_status "204"
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 50: GET /api/v1/restaurants/{id} после delete -> 404... "
+echo -n "Тест 52: GET /api/v1/restaurants/{id} после delete -> 404... "
 call_api "GET" "/api/v1/restaurants/$RESTAURANT2_ID"
 assert_status "404"
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 51: DELETE /api/v1/restaurants/{id} (ресторан 1) -> 204... "
+echo -n "Тест 53: DELETE /api/v1/restaurants/{id} (ресторан 1) -> 204... "
 call_api "DELETE" "/api/v1/restaurants/$RESTAURANT_ID"
 assert_status "204"
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 52: DELETE /api/v1/users/{id} -> 204... "
+echo -n "Тест 54: DELETE /api/v1/users/{id} -> 204... "
 call_api "DELETE" "/api/v1/users/$USER_ID"
 assert_status "204"
 echo -e "${GREEN}OK${NC}"
 
-echo -n "Тест 53: GET /api/v1/users/{id} после delete -> 404... "
+echo -n "Тест 55: GET /api/v1/users/{id} после delete -> 404... "
 call_api "GET" "/api/v1/users/$USER_ID"
 assert_status "404"
 assert_json_field_exists "status"
@@ -686,5 +697,5 @@ assert_json_field_exists "message"
 echo -e "${GREEN}OK${NC}"
 
 echo "---------------------------------------------------"
-echo -e "${GREEN}Все 53 теста успешно пройдены!${NC}"
+echo -e "${GREEN}Все 55 тестов успешно пройдены!${NC}"
 exit 0

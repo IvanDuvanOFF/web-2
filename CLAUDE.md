@@ -27,15 +27,15 @@ Key planning documents:
 
 **Labs 3–15** build a single evolving **Food Delivery Service** project:
 - Core entities: `Restaurant`, `Dish`, `User`, `Order`
-- Each lab adds a layer: persistence → JPA relations → validation/error handling → testing → security (JWT) → Docker/CI → caching (Redis) → async/scheduling → RabbitMQ → WebSocket → monitoring → load testing
+- Each lab adds a layer: persistence → JPA relations → validation/error handling → testing (JUnit 5, Mockito/MockK, MockMvc, Testcontainers) → security (JWT) → Docker/CI → caching (Redis) → async/scheduling → RabbitMQ → WebSocket → monitoring → load testing
 
-Each lab directory contains a `readme.md` with the assignment. Some labs also include `run-test.sh` (API integration tests via curl/jq). Labs with API contracts also have `spec.yaml` (OpenAPI): [`lab/3/spec.yaml`](lab/3/spec.yaml), [`lab/4/spec.yaml`](lab/4/spec.yaml), [`lab/5/spec.yaml`](lab/5/spec.yaml).
+Each lab directory contains a `readme.md` with the assignment. Some labs also include `run-test.sh` (API integration tests via curl/jq). Labs with API contracts also have `spec.yaml` (OpenAPI): [`lab/3/spec.yaml`](lab/3/spec.yaml), [`lab/4/spec.yaml`](lab/4/spec.yaml), [`lab/5/spec.yaml`](lab/5/spec.yaml). Lab 6 has no `run-test.sh` or `spec.yaml` — students write their own tests.
 
 ## Technology Stack (Student Projects)
 
 Students implement labs using:
 - **Kotlin** + **Spring Boot** (Maven or Gradle)
-- **Spring Data JPA** / **Hibernate** with PostgreSQL (H2 for tests)
+- **Spring Data JPA** / **Hibernate** with PostgreSQL
 - **Flyway** or **Liquibase** for migrations
 - **Spring Security** + JWT
 - **Testcontainers** for integration tests
