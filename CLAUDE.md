@@ -31,6 +31,10 @@ Key planning documents:
 
 Each lab directory contains a `readme.md` with the assignment. Some labs also include `run-test.sh` (API integration tests via curl/jq). Labs with API contracts also have `spec.yaml` (OpenAPI): [`lab/3/spec.yaml`](lab/3/spec.yaml), [`lab/4/spec.yaml`](lab/4/spec.yaml), [`lab/5/spec.yaml`](lab/5/spec.yaml). Lab 6 has no `run-test.sh` or `spec.yaml` — students write their own tests.
 
+## Existing Content
+
+Lectures created so far: `lec/1/` through `lec/4/`. Labs created so far: `lab/1/` through `lab/6/`.
+
 ## Technology Stack (Student Projects)
 
 Students implement labs using:
