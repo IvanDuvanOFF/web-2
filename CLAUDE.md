@@ -33,7 +33,7 @@ Each lab directory contains a `readme.md` with the assignment. Some labs also in
 
 ## Existing Content
 
-Lectures created so far: `lec/1/` through `lec/4/`. Labs created so far: `lab/1/` through `lab/6/`.
+Lectures created so far: `lec/1/` through `lec/4/`. Labs created so far: `lab/1/` through `lab/8/`.
 
 ## Technology Stack (Student Projects)
 
