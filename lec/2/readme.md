@@ -1,3 +1,7 @@
+# [Ссылка на презентацию](https://docs.google.com/presentation/d/1UUXAY2y0PzI0INCxxdjWVtElME-z1XCwG3o7ApZ4fZU/edit?usp=sharing)
+
+---
+
 # Лекция 2. Работа с БД: JPA/Hibernate, связи и миграции
 
 ## Параметры занятия

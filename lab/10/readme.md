@@ -1,3 +1,7 @@
+# [Ссылка на репозиторий](https://gitverse.ru/NeonBite/spring-async.git)
+
+---
+
 # Лабораторная работа №10
 
 ## Асинхронность и планировщик: корутины, @Scheduled, Spring Mail

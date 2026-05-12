@@ -1,3 +1,7 @@
+# [Ссылка на презентацию](https://docs.google.com/presentation/d/1CPRAcIEswOtKAY0vPND_YDw-8N-5Cz1NWX5vCuzwkOU/edit?usp=sharing)
+
+---
+
 # Лекция 5. Спецификации API, Docker, CI/CD
 
 ## Параметры занятия

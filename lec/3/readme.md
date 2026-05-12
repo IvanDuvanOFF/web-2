@@ -1,3 +1,7 @@
+# [Ссылка на презентацию](https://docs.google.com/presentation/d/1WJyUfSp0ur4K3Bn2qLw7TKqSAHBgREWdljfl8DQGTpg/edit?usp=sharing)
+
+---
+
 # Лекция 3. Надёжность API: ошибки, валидация, логирование и тестирование
 
 ## Параметры занятия

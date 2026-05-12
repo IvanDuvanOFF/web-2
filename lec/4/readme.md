@@ -1,3 +1,7 @@
+# [Ссылка на презентацию](https://docs.google.com/presentation/d/1I_46qfittnBIVqES5lBqq6Ht_iXOsczstadl_I3g6IQ/edit?usp=sharing)
+
+---
+
 # Лекция 4. Безопасность API: аутентификация, авторизация, JWT
 
 ## Параметры занятия

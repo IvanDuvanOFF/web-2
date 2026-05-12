@@ -1,3 +1,7 @@
+# [Ссылка на презентацию](https://docs.google.com/presentation/d/1Z22OFngGCxDS1XyTL-TEibT-fxc0lmSSfr9vmkLiIko/edit?usp=sharing)
+
+---
+
 # Лекция 1. Kotlin, Spring Boot, SOLID и Clean Architecture
 
 ## Параметры занятия
